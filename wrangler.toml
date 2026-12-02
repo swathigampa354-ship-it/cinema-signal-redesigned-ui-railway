@@ -1,0 +1,7 @@
+name = "cinema-signal-web"
+main = ".open-next/worker.js"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+NEXT_PUBLIC_SITE_NAME = "Cinema Signal"
