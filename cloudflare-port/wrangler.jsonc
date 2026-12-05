@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cinema-signal",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "APP_ENV": "production"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cinema-signal-db",
+      "database_id": "be907a0f-0c05-487f-a660-110230bc38e8"
+    }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "MONITOR_QUEUE", "queue": "cinema-signal-monitor" },
+      { "binding": "NOTIFICATION_QUEUE", "queue": "cinema-signal-notifications" }
+    ]
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  }
+}
